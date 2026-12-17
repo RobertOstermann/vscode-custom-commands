@@ -53,8 +53,9 @@ Always use `config.inspect()` instead of `config.get()` to access each scope ind
 
 - Terminal `cwd` must be resolved via `interpolateString` before use.
 - Relative `cwd` paths are resolved from the workspace root.
-- `reuse` option controls terminal reuse: `"name"` | `"active"` | `"never"` | `"dispose"` | `"disposeOnSuccess"`.
+- `reuse` option controls terminal reuse: `"name"` | `"nameOnly"` | `"active"` | `"never"` | `"dispose"` | `"disposeOnSuccess"`.
   - `"name"` — find existing terminal by name and `shellIntegration.cwd.fsPath`.
+  - `"nameOnly"` finds the existing terminal by name only.
   - `"active"` — use `vscode.window.activeTerminal`.
   - `"never"` — always create a new terminal.
   - `"dispose"` — create a new terminal and dispose it after the command runs.

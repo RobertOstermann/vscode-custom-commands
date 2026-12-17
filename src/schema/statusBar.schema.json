@@ -105,6 +105,7 @@
                 "type": "string",
                 "enum": [
                   "name",
+                  "nameOnly",
                   "active",
                   "never",
                   "dispose",
@@ -112,6 +113,7 @@
                 ],
                 "enumDescriptions": [
                   "Reuse a terminal matching the name and cwd.",
+                  "Reuse a terminal matching the name, in any working directory.",
                   "Reuse the currently active terminal.",
                   "Always create a new terminal.",
                   "Reuse a terminal matching the name and cwd, then dispose it after the command runs.",
