@@ -244,6 +244,24 @@ export class Configuration {
   }
 
   /**
+   * @returns Whether to combine commands and dropdowns from all settings scopes.
+   */
+  static mergeSettingsAcrossScopes(): boolean {
+    if (Configuration.applyConfigurationFile()) {
+      const configuration = Configuration.configurationFileJSON();
+      const mergeSettingsAcrossScopes =
+        configuration?.mergeSettingsAcrossScopes;
+      if (mergeSettingsAcrossScopes !== undefined) {
+        return mergeSettingsAcrossScopes;
+      }
+    }
+
+    return vscode.workspace
+      .getConfiguration(Configuration.extensionName)
+      .get<boolean>("mergeSettingsAcrossScopes", true);
+  }
+
+  /**
    * @returns The text for the reload button. The default is to reload on configuration change and not show a reload button.
    */
   static reloadButton(): string | null {
@@ -306,11 +324,28 @@ export class Configuration {
       `[Configuration] Loaded ${workspaceFolderCommands.length} commands from workspace folder settings.`,
     );
 
-    [
+    const mergeSettingsAcrossScopes = Configuration.mergeSettingsAcrossScopes();
+    Utilities.appendLine(
+      mergeSettingsAcrossScopes
+        ? `[Configuration] Merging settings from all scopes.`
+        : `[Configuration] Using only the most specific scope.`,
+    );
+
+    const mostSpecificCommands =
+      inspect?.workspaceFolderValue ??
+      inspect?.workspaceValue ??
+      inspect?.globalValue ??
+      [];
+    const allScopesCommands = [
       ...workspaceFolderCommands,
       ...workspaceCommands,
       ...globalCommands,
-    ].forEach((command) => {
+    ];
+    const settingsCommands = mergeSettingsAcrossScopes
+      ? allScopesCommands
+      : mostSpecificCommands;
+
+    settingsCommands.forEach((command) => {
       const isDuplicate = commands.some((x) => x.id && x.id === command.id);
       if (isDuplicate) {
         Utilities.appendLine(
@@ -360,11 +395,28 @@ export class Configuration {
       `[Configuration] Loaded ${workspaceFolderDropdowns.length} dropdowns from workspace folder settings.`,
     );
 
-    [
+    const mergeSettingsAcrossScopes = Configuration.mergeSettingsAcrossScopes();
+    Utilities.appendLine(
+      mergeSettingsAcrossScopes
+        ? `[Configuration] Merging settings from all scopes.`
+        : `[Configuration] Using only the most specific scope.`,
+    );
+
+    const mostSpecificDropdowns =
+      inspect?.workspaceFolderValue ??
+      inspect?.workspaceValue ??
+      inspect?.globalValue ??
+      [];
+    const allScopesDropdowns = [
       ...workspaceFolderDropdowns,
       ...workspaceDropdowns,
       ...globalDropdowns,
-    ].forEach((dropdown) => {
+    ];
+    const settingsDropdowns = mergeSettingsAcrossScopes
+      ? allScopesDropdowns
+      : mostSpecificDropdowns;
+
+    settingsDropdowns.forEach((dropdown) => {
       const isDuplicate = dropdowns.some((x) => x.id && x.id === dropdown.id);
       if (isDuplicate) {
         Utilities.appendLine(

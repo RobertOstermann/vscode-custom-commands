@@ -1,5 +1,9 @@
 # Change Log
 
+## [Unreleased]
+
+- Add `betterStatusBar.mergeSettingsAcrossScopes` setting (default `true`). When `false`, commands and dropdowns come from the most specific settings scope that defines them instead of being combined across user, workspace and workspace folder settings.
+
 ## [2.0.1] - 2026-07-10
 
 - Add `terminal.reuse` option replacing `terminal.singleInstance` with more control: `"name"`, `"active"`, `"never"`, `"dispose"`, `"disposeOnSuccess"`.

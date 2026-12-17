@@ -28,6 +28,7 @@ Add customizable buttons to the status bar to execute actions or tasks in VS Cod
   "betterStatusBar.defaultColor": "statusBar.foreground",
   "betterStatusBar.configurationFile": true,
   "betterStatusBar.loadNpmCommands": false,
+  "betterStatusBar.mergeSettingsAcrossScopes": true,
   "betterStatusBar.reloadButton": "Refresh Status Bar",
   "betterStatusBar.commands": [
     {
@@ -78,6 +79,8 @@ Add customizable buttons to the status bar to execute actions or tasks in VS Cod
   ]
 }
 ```
+
+`betterStatusBar.mergeSettingsAcrossScopes` defaults to `true`, which combines commands and dropdowns from user, workspace and workspace folder settings. Set it to `false` to use only the most specific settings scope that defines them, so a project's `.vscode/settings.json` buttons replace the user buttons instead of adding to them.
 
 ## Configuration File
 
