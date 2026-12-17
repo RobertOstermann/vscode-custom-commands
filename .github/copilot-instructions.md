@@ -33,6 +33,8 @@ All settings follow this priority order (highest to lowest):
 
 Always use `config.inspect()` instead of `config.get()` to access each scope independently.
 
+`betterStatusBar.mergeSettingsAcrossScopes` defaults to `true`; when `false`, commands and dropdowns come only from the most specific settings scope that defines them (`workspaceFolderValue ?? workspaceValue ?? globalValue`).
+
 ## Configuration Files
 
 - Users can set `betterStatusBar.configurationFile` to `find` or a direct path.

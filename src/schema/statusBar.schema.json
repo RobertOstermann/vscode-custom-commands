@@ -14,6 +14,11 @@
       "default": false,
       "markdownDescription": "Automatically generate buttons from npm commands listed in `package.json`."
     },
+    "betterStatusBar.mergeSettingsAcrossScopes": {
+      "type": "boolean",
+      "default": true,
+      "markdownDescription": "When `true`, combines commands and dropdowns from user, workspace and workspace folder settings. When `false`, uses only the most specific settings scope that defines them."
+    },
     "betterStatusBar.reloadButton": {
       "type": ["string", "null"],
       "default": null,

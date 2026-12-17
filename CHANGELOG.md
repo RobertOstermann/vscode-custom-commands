@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Add the `terminal.reuse` value `"nameOnly"` to reuse a terminal matching the name, in any working directory.
+- Add `betterStatusBar.mergeSettingsAcrossScopes` setting (default `true`). When `false`, commands and dropdowns come from the most specific settings scope that defines them instead of being combined across user, workspace and workspace folder settings.
 
 ## [2.0.1] - 2026-07-10
 
