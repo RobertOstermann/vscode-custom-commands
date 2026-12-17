@@ -16,12 +16,14 @@ export type TerminalOptions = {
   /**
    * Determines how the terminal is reused when the command is run.
    * - `"name"` — reuse a terminal matching the name and cwd.
+   * - `"nameOnly"` reuses a terminal matching the name, whatever its current directory.
    * - `"active"` — reuse the currently active terminal.
    * - `"never"` — always create a new terminal.
    * - `"dispose"` — reuse a terminal matching the name and cwd, then dispose it after the command runs.
    * - `"disposeOnSuccess"` — reuse a terminal matching the name and cwd, then dispose it only if the command succeeds.
    */
-  reuse?: "name" | "active" | "never" | "dispose" | "disposeOnSuccess";
+  reuse?:
+    "name" | "nameOnly" | "active" | "never" | "dispose" | "disposeOnSuccess";
 };
 
 export type CommandButton = {

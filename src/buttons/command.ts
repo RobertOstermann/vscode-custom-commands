@@ -97,6 +97,10 @@ export class Command {
                   terminal.name === terminalName &&
                   terminal.shellIntegration?.cwd?.fsPath === cwd,
               );
+            } else if (reuse === "nameOnly") {
+              associatedTerminal = vscode.window.terminals.find(
+                (terminal) => terminal.name === terminalName,
+              );
             } else if (reuse === "active") {
               associatedTerminal = vscode.window.activeTerminal ?? undefined;
             }

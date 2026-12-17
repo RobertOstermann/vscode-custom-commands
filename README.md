@@ -88,6 +88,17 @@ You can create a `statusBar.json` file to add the settings to a different place 
 The settings in `statusBar.json` overrides the `settings.json` properties.
 The commands and dropdowns from `statusBar.json` and `settings.json` are combined.
 
+## Terminal Reuse
+
+The `terminal.reuse` option controls how a button reuses its terminal. The default is `name`.
+
+- `name` - reuse a terminal matching the name and cwd.
+- `nameOnly` - reuse a terminal matching the name, in any working directory.
+- `active` - reuse the currently active terminal.
+- `never` - always create a new terminal.
+- `dispose` - reuse a terminal matching the name and cwd, then dispose it after the command runs.
+- `disposeOnSuccess` - reuse a terminal matching the name and cwd, then dispose it only if the command succeeds.
+
 ## Keyboard Shortcuts
 
 Keyboard Shortcuts can be set up for each of the commands/dropdowns that have been created.
