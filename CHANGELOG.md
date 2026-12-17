@@ -1,5 +1,9 @@
 # Change Log
 
+## [Unreleased]
+
+- Add the `terminal.reuse` value `"nameOnly"` to reuse a terminal matching the name, in any working directory.
+
 ## [2.0.1] - 2026-07-10
 
 - Add `terminal.reuse` option replacing `terminal.singleInstance` with more control: `"name"`, `"active"`, `"never"`, `"dispose"`, `"disposeOnSuccess"`.
